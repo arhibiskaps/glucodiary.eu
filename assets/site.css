@@ -1,0 +1,226 @@
+/* GlucoDiary website. No external requests: fonts and scripts are served from this site. */
+@font-face { font-family: "Golos Text"; src: url("fonts/golos-cyrillic.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Golos Text"; src: url("fonts/golos-latin.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Nunito"; src: url("fonts/nunito-cyrillic.woff2") format("woff2"); font-weight: 600 800; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Nunito"; src: url("fonts/nunito-latin.woff2") format("woff2"); font-weight: 600 800; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root {
+  --ink: #16324F;        /* ballpoint-pen navy */
+  --ink-soft: #4A5D72;
+  --blue: #0A66C2;       /* app blue */
+  --blue-dark: #084E95;
+  --pen: #1F4F8A;        /* handwriting */
+  --grid: #DFE7F1;       /* notebook squares */
+  --paper: #FAF8F5;      /* same warm paper as the app's v2 design */
+  --sheet: #FFFFFF;
+  --line: #E6E0D6;
+  --measure: 38rem;
+  --r: 6px;              /* one small radius for UI; devices keep their own */
+  --hand: "Bradley Hand", "Segoe Print", "Comic Neue", cursive;
+  font-size: 112.5%;     /* 18px body: comfortable for readers 30+ */
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: "Golos Text", -apple-system, system-ui, sans-serif; line-height: 1.55; color: var(--ink); background: var(--paper); }
+h1, h2, h3 { font-family: "Nunito", "Golos Text", system-ui, sans-serif; font-weight: 800; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--blue); text-underline-offset: 0.18em; }
+a:hover { color: var(--blue-dark); }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 3px; }
+
+.wrap { width: min(70rem, 100% - 2.5rem); margin-inline: auto; }
+
+/* Header */
+.site-header { border-bottom: 1px solid var(--line); background: var(--paper); }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; min-height: 4.5rem; }
+.brand { display: flex; align-items: center; gap: 0.7rem; color: var(--ink); text-decoration: none; font-family: "Nunito", sans-serif; font-weight: 800; font-size: 1.15rem; }
+.brand img { width: 36px; height: 36px; border-radius: 9px; }
+.site-nav { display: flex; gap: 0.25rem 1.4rem; flex-wrap: wrap; align-items: center; }
+.site-nav a { color: var(--ink); text-decoration: none; padding: 0.5rem 0; font-size: 0.95rem; }
+.site-nav a:hover { color: var(--blue); }
+.site-nav a[aria-current="page"] { color: var(--blue); font-weight: 600; box-shadow: inset 0 -2px 0 var(--blue); }
+.site-nav a.lang { color: var(--ink-soft); font-size: 0.88rem; padding: 0.3rem 0.6rem; border: 1px solid var(--line); border-radius: var(--r); }
+
+/* Buttons */
+.button { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 3.2rem; padding: 0 1.4rem; border: 0; border-radius: var(--r); background: var(--ink); color: #fff; text-decoration: none; font: inherit; font-weight: 600; cursor: pointer; }
+.button:hover { background: var(--blue-dark); color: #fff; }
+.button svg { width: 1.3rem; height: 1.3rem; }
+.button-note { margin: 0.7rem 0 0; font-size: 0.85rem; color: var(--ink-soft); max-width: 30rem; }
+
+/* Hero: a page of the paper diary next to the app */
+.hero {
+  background-color: var(--sheet);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px; background-position: -1px -1px;
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 3rem; align-items: center; padding-block: 4.5rem 0; }
+.hero-text { padding-bottom: 4.5rem; }
+.hero h1 { font-size: clamp(2.3rem, 4.8vw, 3.6rem); line-height: 1.05; letter-spacing: -0.015em; margin: 0 0 1.2rem; max-width: 14ch; }
+.hero .lead { font-size: 1.2rem; color: var(--ink-soft); max-width: 30rem; margin: 0 0 2rem; }
+.hero .lead, .hero h1 { background: rgba(255,255,255,0.88); box-shadow: 0 0 0 0.35rem rgba(255,255,255,0.88); }
+
+.hero-visual { position: relative; align-self: end; display: flex; justify-content: flex-end; padding-right: 2rem; }
+.logbook {
+  position: absolute; z-index: 4; left: -3rem; top: 4.5rem; width: 14.5rem;
+  background: var(--sheet); border: 1px solid #C9D9EC;
+  box-shadow: 0 10px 30px rgba(22, 50, 79, 0.12);
+  transform: rotate(-4deg); font-variant-numeric: tabular-nums;
+}
+.logbook caption { text-align: left; padding: 0.7rem 0.9rem 0.3rem; font-weight: 600; font-size: 0.85rem; color: var(--ink-soft); }
+.logbook table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.logbook th, .logbook td { border-top: 1px solid var(--grid); padding: 0.35rem 0.6rem; text-align: right; }
+.logbook th { font-weight: 600; font-size: 0.75rem; color: var(--ink-soft); }
+.logbook th:first-child, .logbook td:first-child { text-align: left; }
+.logbook td { font-family: var(--hand); font-size: 1rem; color: var(--pen); }
+
+/* iPhone mockup: one width variable drives every size, so the corners stay concentric */
+.iphone {
+  --w: 16rem;
+  position: relative; width: var(--w);
+  padding: calc(var(--w) * 0.034);
+  border-radius: calc(var(--w) * 0.175);
+  background: linear-gradient(145deg, #2B3139, #12161B 45%, #232930);
+  box-shadow: inset 0 0 0 calc(var(--w) * 0.007) #4A525C, inset 0 0 0 calc(var(--w) * 0.014) #0B0D10, 0 calc(var(--w) * 0.08) calc(var(--w) * 0.16) rgba(22, 50, 79, 0.22);
+}
+.iphone::before, .iphone::after { content: ""; position: absolute; background: #2A3038; border-radius: 2px; }
+.iphone::before { right: calc(var(--w) * -0.012); top: 26%; width: calc(var(--w) * 0.012); height: 11%; }                 /* side button */
+.iphone::after { left: calc(var(--w) * -0.012); top: 18%; width: calc(var(--w) * 0.012); height: 7%; box-shadow: 0 calc(var(--w) * 0.2) 0 #2A3038; } /* volume */
+.screen { position: relative; overflow: hidden; aspect-ratio: 1200 / 2607; border-radius: calc(var(--w) * 0.141); background: #E8EDF3; }
+.screen img { width: 100%; height: 100%; object-fit: cover; }
+.screen::before { content: ""; position: absolute; z-index: 3; top: 1.3%; left: 50%; width: 28.5%; aspect-ratio: 3.3 / 1; transform: translateX(-50%); background: #05080C; border-radius: 999px; }
+.slides img { position: absolute; inset: 0; opacity: 0; transform: translateX(8%); transition: opacity 0.6s ease, transform 0.6s ease; }
+.slides img.is-active { opacity: 1; transform: none; }
+.slides img:first-child { position: relative; }
+
+.hero .iphone { --w: 17rem; margin: 0 0 -6rem auto; }
+.hero-visual { perspective: 1400px; }
+
+/* Hero motion: the phone turns towards you and its screens change. The paper note stays still. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero .iphone { animation: turn-in 1.2s cubic-bezier(.2,.7,.2,1) 0.15s both; transform-origin: 50% 80%; }
+}
+@keyframes turn-in {
+  from { opacity: 0; transform: translateY(60px) rotateY(-28deg) rotateX(8deg); }
+  to { opacity: 1; transform: rotateY(-8deg) rotateX(2deg); }
+}
+
+/* Sections */
+.section { padding-block: 5rem; }
+.section h2 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); line-height: 1.15; margin: 0 0 1rem; max-width: 22ch; }
+.section .intro { color: var(--ink-soft); max-width: var(--measure); margin: 0 0 2.5rem; font-size: 1.1rem; }
+
+/* Features: each one has a small drawing from the app's own world */
+.features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 3.5rem; margin: 0; padding: 0; list-style: none; }
+.features li { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); gap: 1.1rem; align-items: start; }
+.glyph { width: 4.2rem; height: 4.2rem; display: grid; place-items: center; background: var(--sheet); border: 1px solid var(--line); border-radius: var(--r); }
+.glyph svg { width: 3rem; height: 3rem; }
+.glyph-hand { font-family: var(--hand); font-size: 1.35rem; color: var(--pen);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 12px 12px; }
+.features h3 { margin: 0.15rem 0 0.4rem; font-size: 1.2rem; }
+.features p { margin: 0; color: var(--ink-soft); }
+
+/* Live demo */
+.demo { background: var(--sheet); border-block: 1px solid var(--line); }
+.demo-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 3rem; align-items: start; }
+.demo-form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-bottom: 0.5rem; }
+.demo-form label { display: grid; gap: 0.35rem; font-weight: 600; font-size: 0.95rem; }
+.demo-form input { font-family: "Nunito", sans-serif; font-size: 1.4rem; font-weight: 700; color: var(--ink); min-height: 3.2rem; padding: 0 0.8rem; border: 1px solid #C9D9EC; border-radius: var(--r); background: var(--paper); width: 100%; }
+.demo-form .button { grid-column: 1 / -1; justify-content: center; }
+.demo-note { font-size: 0.9rem; color: var(--ink-soft); margin: 0; }
+.demo-error { color: #A4321B; font-size: 0.95rem; min-height: 1.5em; margin: 0 0 0.5rem; }
+.demo-sheet { border: 1px solid #C9D9EC; background: var(--sheet); }
+.demo-sheet svg { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--grid); }
+.logbook-flat { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.logbook-flat th, .logbook-flat td { border-top: 1px solid var(--grid); padding: 0.4rem 0.9rem; text-align: right; }
+.logbook-flat th { font-size: 0.8rem; color: var(--ink-soft); font-weight: 600; border-top: 0; }
+.logbook-flat th:first-child, .logbook-flat td:first-child { text-align: left; }
+.logbook-flat td { font-family: var(--hand); color: var(--pen); font-size: 1.05rem; }
+.chart-line { fill: none; stroke: var(--blue); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.chart-dot { fill: var(--ink); }
+@media (prefers-reduced-motion: no-preference) {
+  .logbook-flat tr.new td { clip-path: inset(0 100% 0 0); animation: write 0.5s steps(7, end) forwards; }
+  .chart-dot.new { transform-box: fill-box; transform-origin: center; animation: pop 0.45s cubic-bezier(.3,1.6,.5,1) 0.3s both; }
+}
+@keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes write { to { clip-path: inset(0 0 0 0); } }
+
+/* Privacy */
+.privacy { background: var(--ink); color: #fff; }
+.privacy-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3.5rem; align-items: start; }
+.privacy h2 { color: #fff; }
+.privacy .intro { color: #C8D6E6; margin-bottom: 0; }
+.promises { margin: 0; padding: 0; list-style: none; }
+.promises li { border-top: 1px solid #3E6A98; padding: 1.1rem 0; }
+.promises li:last-child { border-bottom: 1px solid #3E6A98; }
+.promises strong { display: block; font-family: "Nunito", sans-serif; font-size: 1.2rem; margin-bottom: 0.25rem; }
+.promises span { color: #C8D6E6; }
+.privacy a { color: #9CC8F7; }
+.proof { margin-top: 2rem; padding-top: 1.6rem; border-top: 1px dashed #3E6A98; }
+.proof h3 { margin: 0 0 0.8rem; font-size: 1.25rem; }
+.proof ul { margin: 0; padding-left: 1.2rem; color: #C8D6E6; }
+.proof li { margin-bottom: 0.4rem; }
+
+/* Gallery: three phones in one even row across the page; a phone grows a little when pointed at or tapped */
+.showcase { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3rem; align-items: center; }
+.showcase .intro { margin-bottom: 0; }
+.gallery { display: flex; gap: 2rem; margin: 0; padding: 1rem 0; list-style: none; }
+.gallery li { width: 13rem; }
+.gallery figure { margin: 0; }
+.gallery .iphone { --w: 13rem; cursor: zoom-in; }
+.gallery .iphone:focus-visible { outline-offset: 6px; border-radius: calc(var(--w) * 0.175); }
+.gallery figcaption { margin-top: 1.1rem; font-weight: 600; }
+.gallery figcaption span { display: block; font-weight: 400; color: var(--ink-soft); font-size: 0.95rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .gallery .iphone { transition: transform 0.35s cubic-bezier(.2,.8,.2,1.2), box-shadow 0.35s ease; }
+  .gallery .iphone:hover, .gallery .iphone:focus-visible, .gallery .iphone.is-raised { transform: translateY(-10px) scale(1.08); box-shadow: inset 0 0 0 calc(var(--w) * 0.007) #4A525C, inset 0 0 0 calc(var(--w) * 0.014) #0B0D10, 0 calc(var(--w) * 0.14) calc(var(--w) * 0.22) rgba(22, 50, 79, 0.3); }
+}
+
+.notice { background: #EEF4FB; border-block: 1px solid var(--grid); }
+.notice .wrap { padding-block: 2.2rem; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; align-items: start; }
+.notice svg { width: 1.8rem; height: 1.8rem; color: var(--blue); }
+.notice p { margin: 0; max-width: 48rem; }
+
+/* Text pages */
+.page { padding-block: 3.5rem 5rem; }
+.page h1 { font-size: clamp(2.1rem, 4vw, 2.9rem); line-height: 1.12; margin: 0 0 0.6rem; }
+.page .updated { color: var(--ink-soft); margin: 0 0 2.5rem; }
+.prose { max-width: var(--measure); }
+.prose h2 { font-size: 1.45rem; margin: 2.5rem 0 0.6rem; }
+.prose ul { padding-left: 1.2rem; }
+.prose li { margin-bottom: 0.4rem; }
+.faq details { border-top: 1px solid var(--line); padding-block: 0.4rem; }
+.faq details:last-of-type { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; font-weight: 600; font-size: 1.08rem; padding: 0.8rem 0; }
+.faq details p { margin: 0 0 1rem; color: var(--ink-soft); }
+.contact-box { margin-top: 3rem; padding: 1.6rem 1.8rem; border: 1px solid #C9D9EC; border-radius: var(--r); background: var(--sheet); max-width: var(--measure); }
+.contact-box h2 { margin: 0 0 0.5rem; font-size: 1.35rem; }
+.contact-box p { margin: 0 0 0.6rem; }
+.contact-box .email { font-size: 1.25rem; font-weight: 600; }
+
+/* Footer */
+.site-footer { border-top: 1px solid var(--line); padding-block: 2.5rem; font-size: 0.9rem; color: var(--ink-soft); }
+.site-footer .wrap { display: flex; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; }
+.site-footer nav { display: flex; gap: 1.4rem; flex-wrap: wrap; }
+
+@media (max-width: 860px) {
+  .hero .wrap { grid-template-columns: 1fr; padding-top: 3rem; gap: 1rem; }
+  .hero-text { padding-bottom: 1rem; }
+  .hero .iphone { --w: 14rem; margin-bottom: -4rem; }
+  .logbook { width: 13rem; left: 0; font-size: 0.85em; }
+  .features, .privacy-grid, .demo-grid, .showcase { grid-template-columns: 1fr; }
+  .privacy-grid, .demo-grid { gap: 2rem; }
+  .gallery { justify-content: flex-start; overflow-x: auto; padding: 1.5rem 0.5rem 2rem; margin-inline: -0.5rem; }
+  .gallery li { flex: 0 0 11rem; width: 11rem; }
+  .gallery .iphone { --w: 11rem; }
+  .gallery li:nth-child(n) { margin-top: 0; }
+  .section { padding-block: 3.5rem; }
+}
+@media (max-width: 480px) {
+  .hero-visual { justify-content: flex-end; }
+  .hero .iphone { --w: 12rem; }
+  .logbook { width: 11rem; top: 1.5rem; left: 0; }
+  .demo-form { grid-template-columns: 1fr; }
+}
