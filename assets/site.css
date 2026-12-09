@@ -208,10 +208,8 @@ a:hover { color: var(--blue-dark); }
 @media (max-width: 860px) {
   .hero .wrap { grid-template-columns: 1fr; padding-top: 3rem; gap: 1rem; }
   .hero-text { padding-bottom: 1rem; }
-  /* Small screens: the paper sheet sits above the phone, never on top of it */
-  .hero-visual { flex-direction: column; align-items: center; padding-right: 0; gap: 1.75rem; }
-  .logbook { position: relative; left: auto; top: auto; width: min(21rem, 100%); transform: rotate(-2deg); }
-  .hero .iphone { --w: 14rem; margin: 0 auto -4rem; }
+  .hero .iphone { --w: 14rem; margin-bottom: -4rem; }
+  .logbook { width: 13rem; left: 0; font-size: 0.85em; }
   .features, .privacy-grid, .demo-grid, .showcase { grid-template-columns: 1fr; }
   .privacy-grid, .demo-grid { gap: 2rem; }
   .gallery { justify-content: flex-start; overflow-x: auto; padding: 1.5rem 0.5rem 2rem; margin-inline: -0.5rem; }
@@ -221,7 +219,16 @@ a:hover { color: var(--blue-dark); }
   .section { padding-block: 3.5rem; }
 }
 @media (max-width: 480px) {
-  .hero .iphone { --w: 13rem; }
-  .logbook th, .logbook td { padding-inline: 0.5rem; }
+  .hero-visual { justify-content: flex-end; }
+  .hero .iphone { --w: 12rem; }
+  /* Small sheet on phones: every column stays inside the paper */
+  .logbook { width: 8.4rem; top: 2rem; left: 0; overflow: hidden; }
+  .logbook table { table-layout: fixed; }
+  .logbook caption { font-size: 0.6rem; padding: 0.45rem 0.45rem 0.15rem; }
+  .logbook th { font-size: 0.5rem; }
+  .logbook td { font-size: 0.7rem; }
+  .logbook th, .logbook td { padding: 0.2rem 0.25rem; }
+  .logbook th:first-child, .logbook td:first-child { width: 25%; }
+  .logbook th:last-child, .logbook td:last-child { width: 31%; }
   .demo-form { grid-template-columns: 1fr; }
 }
