@@ -208,8 +208,10 @@ a:hover { color: var(--blue-dark); }
 @media (max-width: 860px) {
   .hero .wrap { grid-template-columns: 1fr; padding-top: 3rem; gap: 1rem; }
   .hero-text { padding-bottom: 1rem; }
-  .hero .iphone { --w: 14rem; margin-bottom: -4rem; }
-  .logbook { width: 13rem; left: 0; font-size: 0.85em; }
+  /* Small screens: the paper sheet sits above the phone, never on top of it */
+  .hero-visual { flex-direction: column; align-items: center; padding-right: 0; gap: 1.75rem; }
+  .logbook { position: relative; left: auto; top: auto; width: min(21rem, 100%); transform: rotate(-2deg); }
+  .hero .iphone { --w: 14rem; margin: 0 auto -4rem; }
   .features, .privacy-grid, .demo-grid, .showcase { grid-template-columns: 1fr; }
   .privacy-grid, .demo-grid { gap: 2rem; }
   .gallery { justify-content: flex-start; overflow-x: auto; padding: 1.5rem 0.5rem 2rem; margin-inline: -0.5rem; }
@@ -219,8 +221,7 @@ a:hover { color: var(--blue-dark); }
   .section { padding-block: 3.5rem; }
 }
 @media (max-width: 480px) {
-  .hero-visual { justify-content: flex-end; }
-  .hero .iphone { --w: 12rem; }
-  .logbook { width: 11rem; top: 1.5rem; left: 0; }
+  .hero .iphone { --w: 13rem; }
+  .logbook th, .logbook td { padding-inline: 0.5rem; }
   .demo-form { grid-template-columns: 1fr; }
 }
