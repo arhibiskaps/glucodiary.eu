@@ -232,3 +232,19 @@ a:hover { color: var(--blue-dark); }
   .logbook th:last-child, .logbook td:last-child { width: 31%; }
   .demo-form { grid-template-columns: 1fr; }
 }
+
+/* Donation: a quiet sheet, never a banner */
+.donate { padding-block: 0 4.5rem; }
+.donate-card { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 1.5rem 3rem; align-items: center; background: var(--sheet); border: 1px solid var(--line); border-radius: var(--r); padding: 2rem 2.2rem; }
+.donate-text p { margin-bottom: 0; }
+.donate-action { border-left: 1px solid var(--line); padding-left: 3rem; }
+.donate-card h2 { margin-top: 0; }
+.donate-card p { color: var(--ink-soft); }
+.button-quiet { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); min-height: 2.8rem; }
+.button-quiet:hover { background: var(--ink); color: #fff; }
+.donate-note { font-size: 0.85rem; margin-bottom: 0; }
+@media (max-width: 860px) {
+  .donate-card { grid-template-columns: 1fr; }
+  .donate-action { border-left: 0; padding-left: 0; }
+}
+@media (max-width: 480px) { .donate-card { padding: 1.5rem 1.3rem; } }
